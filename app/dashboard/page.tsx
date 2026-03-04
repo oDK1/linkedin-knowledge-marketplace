@@ -4,9 +4,9 @@ import { userProfile, earningsData, activeContributions, contributionHistory, la
 export default function DashboardPage() {
   return (
     <div className="bg-[#F3F2EF] min-h-screen">
-      <div className="max-w-[1128px] mx-auto pt-6 px-4 flex gap-4">
+      <div className="max-w-[1128px] mx-auto pt-6 px-3 md:px-4 flex flex-col md:flex-row gap-4">
         {/* Left Column */}
-        <div className="w-80 shrink-0">
+        <div className="w-full md:w-80 md:shrink-0">
           {/* Profile Card */}
           <div className="bg-white border border-[#E0DDD8] rounded-lg p-4">
             <div className="flex items-center gap-3">
@@ -87,7 +87,7 @@ export default function DashboardPage() {
                 Next payout: Mar 7
               </span>
             </div>
-            <div className="grid grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[
                 { label: 'This week', value: '$1,240' },
                 { label: 'This month', value: '$4,820' },

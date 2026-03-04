@@ -1,3 +1,7 @@
+'use client'
+
+import { useState } from 'react'
+
 export default function RightSidebar() {
   const newsItems = [
     { title: 'AI labs compete for expert data', time: '2h ago', readers: '4,521' },
@@ -6,6 +10,16 @@ export default function RightSidebar() {
     { title: 'Healthcare AI market hits $45B', time: '8h ago', readers: '2,654' },
     { title: 'OpenAI expands RLHF program', time: '12h ago', readers: '5,102' },
   ]
+
+  const excerpts: Record<string, string> = {
+    'AI labs compete for expert data': 'Major AI labs are paying premium rates for verified expert annotations to improve model quality in specialized domains.',
+    'Knowledge economy grows 40% YoY': 'The market for paid expert consultations and knowledge work has reached $280B globally, driven by AI training demand.',
+    'Anthropic raises $4B Series D': 'Anthropic secured $4B in funding to expand safety research and scale its Claude model family.',
+    'Healthcare AI market hits $45B': 'Healthcare AI adoption accelerates as hospitals deploy diagnostic tools trained on physician-annotated datasets.',
+    'OpenAI expands RLHF program': 'OpenAI is expanding its Reinforcement Learning from Human Feedback program to cover 12 new professional domains.',
+  }
+
+  const [expandedItem, setExpandedItem] = useState<string | null>(null)
 
   return (
     <aside className="w-[300px] flex-shrink-0">
@@ -20,12 +34,22 @@ export default function RightSidebar() {
         <ul className="pb-2">
           {newsItems.map((item) => (
             <li key={item.title}>
-              <button className="w-full text-left px-4 py-1.5 hover:bg-[#F3F2EF] transition-colors">
+              <button
+                className="w-full text-left px-4 py-1.5 hover:bg-[#F3F2EF] transition-colors"
+                onClick={() => setExpandedItem(expandedItem === item.title ? null : item.title)}
+              >
                 <div className="flex items-start gap-2">
                   <span className="text-[#191919] mt-1.5 w-1 h-1 rounded-full bg-[#191919] flex-shrink-0" />
-                  <div>
+                  <div className="flex-1">
                     <p className="text-xs font-bold text-[#191919] leading-snug">{item.title}</p>
                     <p className="text-[11px] text-[#666]">{item.time} &middot; {item.readers} readers</p>
+                    <div
+                      className={`overflow-hidden transition-all duration-200 ${
+                        expandedItem === item.title ? 'max-h-20 mt-1.5' : 'max-h-0'
+                      }`}
+                    >
+                      <p className="text-[11px] text-[#666] leading-relaxed">{excerpts[item.title]}</p>
+                    </div>
                   </div>
                 </div>
               </button>

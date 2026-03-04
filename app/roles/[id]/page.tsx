@@ -3,7 +3,8 @@
 import { useState, use } from 'react'
 import Link from 'next/link'
 import RoleCard from '@/components/RoleCard'
-import { roles, labs } from '@/lib/mockData'
+import ApplyModal from '@/components/ApplyModal'
+import { roles } from '@/lib/mockData'
 
 const reviews = [
   {
@@ -17,7 +18,7 @@ const reviews = [
     name: 'James Liu, MD',
     role: '',
     duration: '5 months',
-    text: "Very flexible scheduling. Anthropic's team is professional and sessions are well-organized.",
+    text: "Very flexible scheduling. The research team is professional and sessions are well-organized.",
     stars: 5,
   },
   {
@@ -29,11 +30,13 @@ const reviews = [
   },
 ]
 
-type TabKey = 'overview' | 'requirements' | 'about' | 'reviews'
+type TabKey = 'overview' | 'requirements' | 'reviews'
 
 export default function RoleDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params)
   const [activeTab, setActiveTab] = useState<TabKey>('overview')
+  const [modalOpen, setModalOpen] = useState(false)
+  const [saved, setSaved] = useState(false)
 
   const role = roles.find((r) => r.id === id)
   if (!role) {
@@ -48,20 +51,18 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
     )
   }
 
-  const labInfo = labs[role.lab]
   const similarRoles = roles.filter((r) => r.id !== role.id).slice(0, 3)
 
   const tabs: { key: TabKey; label: string }[] = [
     { key: 'overview', label: 'Overview' },
     { key: 'requirements', label: 'Requirements' },
-    { key: 'about', label: 'About the Lab' },
     { key: 'reviews', label: 'Reviews' },
   ]
 
   return (
-    <div className="max-w-[1128px] mx-auto pt-6 px-4 flex gap-6 items-start pb-12">
+    <div className="max-w-[1128px] mx-auto pt-6 px-3 md:px-4 flex flex-col md:flex-row gap-6 items-start pb-12">
       {/* Main Content */}
-      <div className="flex-[2] min-w-0">
+      <div className="flex-[2] min-w-0 w-full">
         {/* Breadcrumb */}
         <nav className="text-sm text-[#666] mb-4">
           <Link href="/" className="hover:text-[#0A66C2] hover:underline">
@@ -77,12 +78,6 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
         <div className="bg-white rounded-lg border border-[#E0DDD8] p-6 mb-4">
           <div className="flex items-start gap-3 flex-wrap">
             <h1 className="text-2xl font-bold text-[#191919]">{role.title}</h1>
-            <span
-              className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full"
-              style={{ backgroundColor: labInfo?.bgColor, color: labInfo?.color }}
-            >
-              {role.lab}
-            </span>
             <span className="inline-block text-sm font-bold px-3 py-1 rounded-full bg-[#FEF3C7] text-[#92400E]">
               ${role.payMin}&ndash;${role.payMax}/hr
             </span>
@@ -116,14 +111,13 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
           <div className="p-6">
             {activeTab === 'overview' && <OverviewTab role={role} />}
             {activeTab === 'requirements' && <RequirementsTab role={role} />}
-            {activeTab === 'about' && <AboutTab role={role} labInfo={labInfo} />}
             {activeTab === 'reviews' && <ReviewsTab />}
           </div>
         </div>
       </div>
 
       {/* Sticky Sidebar */}
-      <div className="flex-[1] sticky top-20 space-y-4">
+      <div className="flex-[1] w-full md:sticky md:top-20 space-y-4">
         {/* CTA Card */}
         <div className="bg-white rounded-lg border border-[#E0DDD8] p-5">
           <div className="mb-4">
@@ -133,11 +127,21 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
             <span className="text-[#666] text-base">/hr</span>
           </div>
 
-          <button className="bg-[#0A66C2] text-white w-full py-3 text-base font-semibold rounded-full hover:bg-[#004182] transition-colors">
+          <button
+            onClick={() => setModalOpen(true)}
+            className="bg-[#0A66C2] text-white w-full py-3 text-base font-semibold rounded-full hover:bg-[#004182] transition-colors"
+          >
             Apply Now
           </button>
-          <button className="w-full py-2.5 text-sm font-semibold rounded-full border border-[#0A66C2] text-[#0A66C2] mt-2 hover:bg-[#EEF3F8] transition-colors">
-            Save role
+          <button
+            onClick={() => setSaved(!saved)}
+            className={`w-full py-2.5 text-sm font-semibold rounded-full border transition-colors mt-2 ${
+              saved
+                ? 'border-red-400 text-red-500 bg-red-50 hover:bg-red-100'
+                : 'border-[#0A66C2] text-[#0A66C2] hover:bg-[#EEF3F8]'
+            }`}
+          >
+            {saved ? '♥ Saved' : 'Save role'}
           </button>
 
           <hr className="my-4 border-[#E0DDD8]" />
@@ -150,7 +154,7 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
             <div>
               <h4 className="font-semibold text-[#191919] mb-1">Data privacy</h4>
               <p className="text-[#666]">
-                Your work is anonymized. Subject to NDA. {role.lab} does not use patient data.
+                Your work is anonymized. Subject to NDA. No patient or client data is ever used.
               </p>
             </div>
           </div>
@@ -166,6 +170,8 @@ export default function RoleDetailPage({ params }: { params: Promise<{ id: strin
           </div>
         </div>
       </div>
+
+      <ApplyModal isOpen={modalOpen} onClose={() => setModalOpen(false)} roleTitle={role.title} payMin={role.payMin} payMax={role.payMax} />
     </div>
   )
 }
@@ -254,46 +260,6 @@ function RequirementsTab({ role }: { role: (typeof roles)[number] }) {
   )
 }
 
-function AboutTab({
-  role,
-  labInfo,
-}: {
-  role: (typeof roles)[number]
-  labInfo: { color: string; bgColor: string; description: string }
-}) {
-  return (
-    <div className="space-y-6">
-      <div>
-        <div className="flex items-center gap-2 mb-3">
-          <h3 className="text-lg font-semibold text-[#191919]">{role.lab}</h3>
-          <span
-            className="text-xs font-semibold px-2 py-0.5 rounded-full"
-            style={{ backgroundColor: labInfo.bgColor, color: labInfo.color }}
-          >
-            AI Lab
-          </span>
-        </div>
-        <p className="text-sm text-[#333] leading-relaxed">{labInfo.description}</p>
-      </div>
-
-      <div>
-        <h4 className="font-semibold text-[#191919] mb-2">Data usage</h4>
-        <p className="text-sm text-[#666] leading-relaxed">
-          Your contributions train {role.lab}&apos;s AI models to improve accuracy in your domain.
-          All data is used exclusively for model training and evaluation.
-        </p>
-      </div>
-
-      <div>
-        <h4 className="font-semibold text-[#191919] mb-2">Confidentiality</h4>
-        <p className="text-sm text-[#666] leading-relaxed">
-          NDA required prior to starting. No patient/client data is ever used. All submissions are
-          anonymized and stored securely.
-        </p>
-      </div>
-    </div>
-  )
-}
 
 function ReviewsTab() {
   return (
