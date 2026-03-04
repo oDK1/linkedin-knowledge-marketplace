@@ -54,7 +54,7 @@ export default function MobileBottomNav() {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
             <path d="M22 19h-8.28a2 2 0 11-3.44 0H2v-1a4.36 4.36 0 011.1-2.28A4.35 4.35 0 014 13.72V11a8 8 0 0116 0v2.72a4.35 4.35 0 01.9 1.96A4.36 4.36 0 0122 18z" />
           </svg>
-          <span className="absolute -top-1 -right-1 bg-[#CC1016] text-white text-[8px] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center">3</span>
+          <span className="absolute -top-1 -right-1 bg-[#CC1016] text-white text-[8px] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center">2</span>
         </div>
         <span className="text-[10px] font-medium">Alerts</span>
       </Link>

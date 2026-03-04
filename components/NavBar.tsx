@@ -42,7 +42,7 @@ export default function NavBar() {
     { label: 'Jobs', icon: JobsIcon, action: () => showToast('Coming soon') },
     { href: '/', label: 'Knowledge Marketplace', icon: MarketplaceIcon, highlight: true },
     { label: 'Messaging', icon: MessagingIcon, action: () => showToast('Coming soon') },
-    { label: 'Notifications', icon: NotificationsIcon, badge: 3, action: () => setNotifOpen(!notifOpen) },
+    { label: 'Notifications', icon: NotificationsIcon, badge: 2, action: () => setNotifOpen(!notifOpen) },
   ]
 
   return (
