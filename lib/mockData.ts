@@ -1,0 +1,181 @@
+export const roles = [
+  {
+    id: 'cardiologist',
+    title: 'Cardiologist',
+    lab: 'Anthropic',
+    payMin: 250,
+    payMax: 300,
+    category: 'Medical/Healthcare',
+    description: 'Annotate medical case studies and validate AI clinical reasoning for cardiology.',
+    hired: 50,
+    credential: 'MD, Board Certified',
+    totalHired: 87,
+    remaining: 12,
+    hoursPerWeek: '10–20',
+    sessionFormat: 'Async, 2–4 hour blocks',
+    whatYoullDo: [
+      'Review and annotate medical case studies for AI training accuracy',
+      'Validate AI-generated clinical reasoning and diagnostic suggestions',
+      'Provide expert corrections for cardiology-specific datasets',
+      'Rate and rank AI-generated medical explanations'
+    ],
+    requirements: ['MD or DO', 'Board Certified in Cardiology', 'Active medical license', '5+ years post-residency'],
+    specialties: ['Interventional Cardiology', 'Echocardiography', 'Heart Failure'],
+  },
+  {
+    id: 'healthcare-radiologist',
+    title: 'Healthcare Radiologist',
+    lab: 'Google DeepMind',
+    payMin: 200,
+    payMax: 250,
+    category: 'Medical/Healthcare',
+    description: 'Label and validate radiology images for medical imaging AI training.',
+    hired: 34,
+    credential: 'MD, Radiology Board Cert',
+    totalHired: 34,
+    remaining: 8,
+    hoursPerWeek: '8–15',
+    sessionFormat: 'Async, flexible scheduling',
+    whatYoullDo: [
+      'Annotate and label diagnostic imaging for AI training',
+      'Validate AI-generated radiology interpretations',
+      'Flag edge cases and rare pathologies in datasets',
+      'Review and score AI diagnostic confidence scores'
+    ],
+    requirements: ['MD or DO', 'Board Certified in Radiology', 'Active license', '3+ years experience'],
+    specialties: ['Diagnostic Radiology', 'Interventional Radiology', 'MRI/CT Interpretation'],
+  },
+  {
+    id: 'corporate-lawyer',
+    title: 'Corporate Lawyer',
+    lab: 'OpenAI',
+    payMin: 150,
+    payMax: 200,
+    category: 'Legal/Finance',
+    description: 'Review and annotate legal contracts to train AI contract reasoning models.',
+    hired: 62,
+    credential: 'JD, Bar Admitted',
+    totalHired: 62,
+    remaining: 15,
+    hoursPerWeek: '10–15',
+    sessionFormat: 'Async, 2–3 hour sessions',
+    whatYoullDo: [
+      'Review AI-generated contract clauses for accuracy',
+      'Annotate legal documents for training contract AI',
+      'Validate AI-identified legal risks and obligations',
+      'Score and rank AI legal reasoning explanations'
+    ],
+    requirements: ['JD from accredited law school', 'Bar admission (any state)', '5+ years corporate law', 'M&A or contract law experience preferred'],
+    specialties: ['M&A', 'Contract Law', 'Corporate Governance'],
+  },
+  {
+    id: 'investment-banker',
+    title: 'Investment Banker',
+    lab: 'Meta AI',
+    payMin: 120,
+    payMax: 150,
+    category: 'Legal/Finance',
+    description: 'Annotate financial models and validate AI financial analysis for training.',
+    hired: 41,
+    credential: 'CFA or MBA (Finance)',
+    totalHired: 41,
+    remaining: 20,
+    hoursPerWeek: '8–12',
+    sessionFormat: 'Async, flexible',
+    whatYoullDo: [
+      'Review AI-generated financial models and valuation analysis',
+      'Annotate financial datasets for training',
+      'Validate AI market analysis and investment thesis generation',
+      'Score AI-generated pitch deck content'
+    ],
+    requirements: ['MBA (Finance) or CFA', '5+ years IB or PE experience', 'Bulge bracket or top boutique preferred'],
+    specialties: ['M&A Advisory', 'Equity Research', 'Private Equity', 'Valuation'],
+  },
+  {
+    id: 'software-engineer-phd',
+    title: 'Software Engineer (PhD)',
+    lab: 'Anthropic',
+    payMin: 90,
+    payMax: 120,
+    category: 'Engineering/PhD',
+    description: 'Contribute to code synthesis datasets and validate AI-generated code quality.',
+    hired: 128,
+    credential: 'PhD, CS or related',
+    totalHired: 128,
+    remaining: 30,
+    hoursPerWeek: '10–20',
+    sessionFormat: 'Async, flexible',
+    whatYoullDo: [
+      'Write and annotate complex algorithmic problems',
+      'Review and score AI-generated code for correctness',
+      'Create test cases for code synthesis benchmarks',
+      'Validate AI reasoning about code architecture and tradeoffs'
+    ],
+    requirements: ['PhD in CS, EE, or related field', '3+ years software engineering', 'Strong algorithms background', 'Python, C++, or systems programming'],
+    specialties: ['Algorithms', 'Systems Programming', 'ML Infrastructure', 'Distributed Systems'],
+  },
+  {
+    id: 'biomedical-researcher',
+    title: 'Biomedical Researcher',
+    lab: 'OpenAI',
+    payMin: 100,
+    payMax: 130,
+    category: 'Engineering/PhD',
+    description: 'Annotate drug discovery research and validate AI biomedical reasoning.',
+    hired: 29,
+    credential: 'PhD, Biomedical Sciences',
+    totalHired: 29,
+    remaining: 10,
+    hoursPerWeek: '8–15',
+    sessionFormat: 'Async, 2–3 hour blocks',
+    whatYoullDo: [
+      'Review AI-generated drug discovery hypotheses',
+      'Annotate biomedical literature for training datasets',
+      'Validate AI protein structure and interaction predictions',
+      'Score AI-generated clinical trial design suggestions'
+    ],
+    requirements: ['PhD in Biochemistry, Biology, or related', 'Drug discovery or clinical research exp', 'Lab research background preferred'],
+    specialties: ['Drug Discovery', 'Protein Biology', 'Clinical Trials', 'Genomics'],
+  },
+]
+
+export const labs: Record<string, { color: string; bgColor: string; description: string }> = {
+  'Anthropic': { color: '#6B21A8', bgColor: '#F3E8FF', description: 'Anthropic is an AI safety company building reliable, interpretable AI systems. We are the team behind Claude.' },
+  'OpenAI': { color: '#10A37F', bgColor: '#E6FAF5', description: 'OpenAI develops AI systems for the benefit of humanity, including GPT-4, DALL-E, and Whisper.' },
+  'Google DeepMind': { color: '#1A73E8', bgColor: '#E8F0FE', description: 'Google DeepMind combines Google Brain and DeepMind to advance the state of the art in AI research.' },
+  'Meta AI': { color: '#0866FF', bgColor: '#E7F0FF', description: 'Meta AI develops open and responsible AI systems, including Llama models and research tools.' },
+}
+
+export const userProfile = {
+  name: 'Daeki Lee',
+  headline: 'Senior BD Manager | AI & Enterprise',
+  initials: 'DL',
+  connections: 847,
+  profileViews: 142,
+  expertise: ['Business Development', 'Enterprise Sales', 'AI Strategy', 'Partnership Strategy'],
+  activeRoles: 2,
+  totalEarned: 18650,
+}
+
+export const earningsData = [
+  { month: 'Sep', amount: 2100 },
+  { month: 'Oct', amount: 2800 },
+  { month: 'Nov', amount: 3200 },
+  { month: 'Dec', amount: 3800 },
+  { month: 'Jan', amount: 2850 },
+  { month: 'Feb', amount: 4820 },
+]
+
+export const activeContributions = [
+  { role: 'Investment Banker Data Annotation', lab: 'Meta AI', sessions: 14, hours: 28, earnings: 3360, status: 'Active' },
+  { role: 'Enterprise BD Strategy Review', lab: 'OpenAI', sessions: 8, hours: 16, earnings: 2080, status: 'Active' },
+]
+
+export const contributionHistory = [
+  { date: 'Mar 3, 2026', role: 'Investment Banker Data Annotation', lab: 'Meta AI', duration: '2.5 hrs', amount: 330, status: 'Paid' },
+  { date: 'Mar 1, 2026', role: 'Enterprise BD Strategy Review', lab: 'OpenAI', duration: '2 hrs', amount: 260, status: 'Paid' },
+  { date: 'Feb 28, 2026', role: 'Investment Banker Data Annotation', lab: 'Meta AI', duration: '3 hrs', amount: 390, status: 'Paid' },
+  { date: 'Feb 26, 2026', role: 'Enterprise BD Strategy Review', lab: 'OpenAI', duration: '1.5 hrs', amount: 195, status: 'Pending' },
+  { date: 'Feb 25, 2026', role: 'Investment Banker Data Annotation', lab: 'Meta AI', duration: '2 hrs', amount: 260, status: 'Paid' },
+  { date: 'Feb 24, 2026', role: 'Enterprise BD Strategy Review', lab: 'OpenAI', duration: '2.5 hrs', amount: 325, status: 'Reviewing' },
+]
