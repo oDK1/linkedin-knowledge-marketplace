@@ -124,7 +124,6 @@ export default function NavBar() {
                     <div className="absolute right-0 top-full mt-1 w-72 bg-white border border-[#E0DDD8] rounded-lg shadow-lg z-50 py-1">
                       <div className="px-4 py-2 text-xs font-semibold text-[#191919] border-b border-[#E0DDD8]">Notifications</div>
                       {[
-                        { text: 'Anthropic accepted your Cardiologist application', time: '1h ago', dot: '#16A34A' },
                         { text: 'Payout of $1,240 sent — Mar 7', time: '2h ago', dot: '#0A66C2' },
                         { text: 'New role match: Healthcare Radiologist', time: '5h ago', dot: '#F5A623' },
                       ].map((n, i) => (
